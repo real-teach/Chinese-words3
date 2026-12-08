@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chinese Vocabulary — Complete Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#f5f3fa;--card:#fff;--purple:#7968c8;--light:#eeeafd;
+ --text:#302c40;--muted:#89859a;--border:#eae7f1;
+ --green:#e3f5e9;--greenText:#34754d;
+ --red:#ffebed;--redText:#b64e5b;
+ --yellow:#fff3dc;--yellowText:#a36c20;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+.zh{font-family:'Noto Sans SC',sans-serif}
+header{background:linear-gradient(130deg,#6e5bb8,#a18cdb);color:white;text-align:center;padding:35px 16px}
+header h1{margin:0;font-size:29px}
+header p{opacity:.9;margin:9px 0}
+.header-count{font-size:13px;opacity:.85}
+.container{max-width:1050px;margin:auto;padding:20px 14px 50px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:white;border-radius:14px;padding:13px;text-align:center;border:1px solid var(--border)}
+.stat b{display:block;color:var(--purple);font-size:22px}
+.stat span{font-size:11px;color:var(--muted)}
+nav{display:flex;gap:7px;overflow-x:auto;padding:5px 0 15px}
+nav button{white-space:nowrap;border:0;background:white;padding:11px 15px;border-radius:12px;font-weight:700;color:var(--text);cursor:pointer}
+nav button.active{background:var(--purple);color:white}
+.panel{display:none}
+.panel.active{display:block}
+h2{font-size:22px;margin:18px 0 7px}
+.desc{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:18px}
+.box{background:white;border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:15px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+button{font-family:inherit}
+.btn{border:0;border-radius:11px;background:var(--purple);color:white;padding:11px 16px;font-weight:700;cursor:pointer}
+.btn.secondary{background:var(--light);color:var(--purple)}
+.btn.gray{background:#f0eff4;color:#5e596d}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+select,input{font:inherit;border:1px solid var(--border);border-radius:10px;padding:11px;background:white;color:var(--text);max-width:100%}
+select{cursor:pointer}
+.flashcard{min-height:290px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer}
+.flashcard .word{font-family:'Noto Sans SC',sans-serif;font-size:clamp(34px,7vw,55px);font-weight:700;line-height:1.5}
+.flashcard .pinyin{color:var(--purple);font-size:18px;margin:10px}
+.flashcard .meaning{font-size:19px;line-height:1.5}
+.flashcard .example{margin-top:20px;padding-top:15px;border-top:1px solid var(--border);width:100%;font-size:15px;line-height:1.8}
+.flashcard .example .zh{font-size:19px}
+.hint{font-size:12px;color:var(--muted);margin-top:18px}
+.progress{height:8px;background:#ece9f3;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:var(--purple);width:0;transition:.3s}
+.wordlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}
+.worditem{background:white;border:1px solid var(--border);padding:13px;border-radius:13px;cursor:pointer}
+.worditem .zh{font-size:21px;font-weight:700}
+.worditem .small{font-size:12px;color:var(--muted);margin-top:4px}
+.worditem .hiddeninfo{display:none;border-top:1px solid var(--border);margin-top:9px;padding-top:9px;font-size:13px;line-height:1.6}
+.worditem.open .hiddeninfo{display:block}
+.question{font-size:25px;font-weight:700;text-align:center;margin:20px 0}
+.question.zh{font-family:'Noto Sans SC',sans-serif}
+.answer-area{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.option{background:white;border:1px solid var(--border);border-radius:12px;padding:14px;text-align:left;cursor:pointer;font-size:15px}
+.option:hover{border-color:var(--purple)}
+.option.correct{background:var(--green);border-color:#9bd2ae;color:var(--greenText)}
+.option.wrong{background:var(--red);border-color:#e6a3ad;color:var(--redText)}
+.feedback{text-align:center;padding:12px;border-radius:12px;margin:12px 0;font-weight:700}
+.feedback.good{background:var(--green);color:var(--greenText)}
+.feedback.bad{background:var(--red);color:var(--redText)}
+.feedback.neutral{background:var(--light);color:var(--purple)}
+.center{text-align:center}
+.counter{color:var(--muted);font-size:13px;text-align:center}
+.result{font-size:20px;font-weight:700;text-align:center;margin:18px}
+.exampleline{background:#faf9fd;padding:12px;border-radius:12px;margin:10px 0;line-height:1.7}
+.exampleline .zh{font-size:19px}
+.tag{display:inline-block;background:var(--light);color:var(--purple);padding:4px 8px;border-radius:7px;font-size:11px;margin:3px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px;line-height:1.8}
+@media(max-width:600px){
+ header h1{font-size:24px}
+ .box{padding:15px}
+ .flashcard{min-height:250px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <h1>中文词汇 · Vocabulary Master</h1>
+ <p>Большой тренажёр для запоминания китайской лексики</p>
+ <div class="header-count" id="totalHeader"></div>
+</header>
+
+<div class="container">
+
+<div class="stats">
+ <div class="stat"><b id="knownStat">0</b><span>Выучено</span></div>
+ <div class="stat"><b id="mistakeStat">0</b><span>На повторение</span></div>
+ <div class="stat"><b id="totalStat">0</b><span>Всего единиц</span></div>
+</div>
+
+<div class="progress"><div id="mainProgress"></div></div>
+
+<nav>
+ <button class="active" onclick="show('cards',this)">🃏 Карточки</button>
+ <button onclick="show('list',this)">📚 Весь список</button>
+ <button onclick="show('meaning',this)">🧠 Вспомни перевод</button>
+ <button onclick="show('writing',this)">✍️ Напиши по-китайски</button>
+ <button onclick="show('quiz',this)">🎯 Тест</button>
+ <button onclick="show('context',this)">🧩 Контекст</button>
+ <button onclick="show('mistakes',this)">🔁 Повторение</button>
+</nav>
+
+<!-- КАРТОЧКИ -->
+<section id="cards" class="panel active">
+<h2>🃏 Карточки для запоминания</h2>
+<p class="desc">Сначала попробуй вспомнить значение самостоятельно. Нажми на карточку, чтобы открыть ответ.</p>
+
+<div class="box">
+ <div class="toolbar">
+  <select id="cardCategory" onchange="resetCards()">
+   <option value="all">Все слова</option>
+   <option value="0">Быт и разговорная речь</option>
+   <option value="1">Подкасты и проекты</option>
+   <option value="2">Общество и повседневность</option>
+   <option value="3">Абстрактные понятия</option>
+   <option value="4">Прокрастинация и действия</option>
+  </select>
+  <button class="btn secondary" onclick="shuffleCards()">🔀 Перемешать</button>
+ </div>
+ <div class="counter" id="cardCounter"></div>
+ <div class="flashcard" onclick="flipCard()">
+  <div class="word zh" id="cardWord"></div>
+  <div class="pinyin" id="cardPinyin"></div>
+  <div class="meaning" id="cardMeaning" style="display:none"></div>
+  <div class="example" id="cardExample" style="display:none"></div>
+  <div class="hint" id="cardHint">Нажми, чтобы открыть перевод</div>
+ </div>
+ <div class="toolbar" style="justify-content:center">
+  <button class="btn gray" onclick="prevCard()">← Назад</button>
+  <button class="btn" onclick="markCard(false)">Не знаю</button>
+  <button class="btn" style="background:#478e68" onclick="markCard(true)">Знаю ✓</button>
+  <button class="btn gray" onclick="nextCard()">Далее →</button>
+ </div>
+</div>
+</section>
+
+<!-- СПИСОК -->
+<section id="list" class="panel">
+<h2>📚 Полный словарь</h2>
+<p class="desc">Нажимай на каждое слово, чтобы открыть пиньинь, перевод и пример. Используй поиск.</p>
+<input id="search" placeholder="🔍 Найти слово или перевод..." style="width:100%;margin-bottom:13px" oninput="renderList()">
+<div class="wordlist" id="wordList"></div>
+</section>
+
+<!-- ПЕРЕВОД -->
+<section id="meaning" class="panel">
+<h2>🧠 Вспомни значение</h2>
+<p class="desc">Увидь китайское слово и попробуй назвать его значение. Затем выбери правильный вариант.</p>
+<div class="box center">
+ <div class="counter" id="meaningCounter"></div>
+ <div class="question zh" id="meaningQuestion"></div>
+ <div class="options" id="meaningOptions"></div>
+ <div id="meaningFeedback"></div>
+ <button class="btn" onclick="nextMeaning()" style="margin-top:15px">Следующий вопрос →</button>
+</div>
+</section>
+
+<!-- ПИСЬМО -->
+<section id="writing" class="panel">
+<h2>✍️ Вспомни китайское слово</h2>
+<p class="desc">Перед тобой перевод. Напиши китайское слово или выражение по памяти. Обрати внимание: нужно ввести иероглифы, а не пиньинь.</p>
+<div class="box center">
+ <div class="counter" id="writingCounter"></div>
+ <div class="question" id="writingQuestion"></div>
+ <input id="writingInput" class="zh" placeholder="输入中文..." style="width:100%;font-size:22px;text-align:center" autocomplete="off">
+ <div class="answer-area">
+  <button class="btn" onclick="checkWriting()">Проверить</button>
+  <button class="btn secondary" onclick="showWritingAnswer()">Показать ответ</button>
+  <button class="btn gray" onclick="nextWriting()">Далее →</button>
+ </div>
+ <div id="writingFeedback"></div>
+</div>
+</section>
+
+<!-- ТЕСТ -->
+<section id="quiz" class="panel">
+<h2>🎯 Проверь себя</h2>
+<p class="desc">Выбери правильный перевод. Вопросы перемешиваются при каждом новом запуске.</p>
+<div class="box center">
+ <div class="counter" id="quizCounter"></div>
+ <div class="question zh" id="quizQuestion"></div>
+ <div class="options" id="quizOptions"></div>
+ <div id="quizFeedback"></div>
+ <button class="btn" onclick="nextQuiz()" style="margin-top:15px">Следующий вопрос →</button>
+ <button class="btn secondary" onclick="startQuiz()" style="margin-top:15px">Начать заново</button>
+</div>
+</section>
+
+<!-- КОНТЕКСТ -->
+<section id="context" class="panel">
+<h2>🧩 Заполни пропуск</h2>
+<p class="desc">Выбери слово или выражение, которое подходит по смыслу. Здесь проверяется не только перевод, но и понимание контекста.</p>
+<div class="box center">
+ <div class="counter" id="contextCounter"></div>
+ <div class="exampleline" id="contextSentence"></div>
+ <div class="options" id="contextOptions"></div>
+ <div id="contextFeedback"></div>
+ <button class="btn" onclick="nextContext()" style="margin-top:15px">Следующее →</button>
+</div>
+</section>
+
+<!-- ОШИБКИ -->
+<section id="mistakes" class="panel">
+<h2>🔁 Слова для повторения</h2>
+<p class="desc">Здесь находятся слова, которые ты отметила как незнакомые или в которых ошиблась.</p>
+<div class="toolbar">
+ <button class="btn" onclick="startMistakes()">Тренировать ошибки</button>
+ <button class="btn secondary" onclick="clearMistakes()">Очистить список</button>
+</div>
+<div class="wordlist" id="mistakeList"></div>
+<div id="mistakePractice" class="box" style="display:none">
+ <div class="counter" id="mistakeCounter"></div>
+ <div class="question zh" id="mistakeQuestion"></div>
+ <div id="mistakeAnswer" class="center"></div>
+ <div class="toolbar" style="justify-content:center">
+  <button class="btn" onclick="revealMistake()">Показать ответ</button>
+  <button class="btn" onclick="mistakeKnown()">Уже знаю ✓</button>
+  <button class="btn gray" onclick="nextMistake()">Далее →</button>
+ </div>
+</div>
+</section>
+
+</div>
+
+<footer>
+<strong>Created by @moonlyc ✦</strong><br>
+Instagram: @moonlyc<br>
+Telegram: @moonlyc
+</footer>
+
+<script>
+/*
+Формат:
+[китайский, пиньинь, перевод, пример, пиньинь примера, перевод примера, категория]
+*/
+
+const data = [
+["洗澡","xǐzǎo","принимать душ; мыться","我每天晚上洗澡。","Wǒ měitiān wǎnshang xǐzǎo.","Я каждый вечер принимаю душ.",0],
+["友友们","yǒuyǒumen","друзья, ребята (разговорное обращение)","友友们，你们好！","Yǒuyǒumen, nǐmen hǎo!","Всем привет, друзья!",0],
+["超爽","chāo shuǎng","потрясающе; невероятно приятно; очень кайфово","这个感觉超爽！","Zhège gǎnjué chāo shuǎng!","Это невероятно приятное ощущение!",0],
+["无敌爆炸","wúdí bàozhà","супер-, невероятно, безумно (сленг)","今天的风景无敌爆炸好看！","Jīntiān de fēngjǐng wúdí bàozhà hǎokàn!","Сегодняшний пейзаж просто невероятно красивый!",0],
+["看得我直流口水","kàn de wǒ zhí liú kǒushuǐ","глядя на это, у меня текут слюнки","看得我直流口水！","Kàn de wǒ zhí liú kǒushuǐ!","У меня прямо слюнки текут, когда я на это смотрю!",0],
+["把我馋坏了","bǎ wǒ chán huài le","так соблазнительно, что я уже не могу; ужасно захотелось","这个视频把我馋坏了。","Zhège shìpín bǎ wǒ chán huài le.","От этого видео мне ужасно захотелось попробовать.",0],
+["看得馋死","kàn de chán sǐ","смотреть так, что ужасно хочется попробовать","这个画面看得我馋死了。","Zhège huàmiàn kàn de wǒ chán sǐ le.","От этого кадра у меня прямо слюнки текут.",0],
+["拆","chāi","разбирать; вскрывать; распаковывать","我想拆这个包裹。","Wǒ xiǎng chāi zhège bāoguǒ.","Я хочу открыть эту посылку.",0],
+["唇蜜","chúnmì","блеск для губ","她买了一支唇蜜。","Tā mǎi le yì zhī chúnmì.","Она купила блеск для губ.",0],
+["灰蒙蒙","huīméngméng","сероватый, затянутый дымкой, туманный","今天的天空灰蒙蒙的。","Jīntiān de tiānkōng huīméngméng de.","Сегодня небо серое и затянутое дымкой.",0],
+
+["手头上有项目","shǒutóu shàng yǒu xiàngmù","иметь проект на руках; сейчас работать над проектом","我手头上有几个项目。","Wǒ shǒutóu shàng yǒu jǐ ge xiàngmù.","У меня сейчас на руках несколько проектов.",1],
+["尽善尽美","jìnshàn jìnměi","совершенный; безупречный; идеальный","我们不一定要做到尽善尽美。","Wǒmen bù yídìng yào zuòdào jìnshàn jìnměi.","Нам необязательно добиваться абсолютного совершенства.",1],
+["花了很多时间","huā le hěn duō shíjiān","потратить много времени","我花了很多时间在准备工作上。","Wǒ huā le hěn duō shíjiān zài zhǔnbèi gōngzuò shàng.","Я потратил(а) много времени на подготовительную работу.",1],
+["类似","lèisì","похожий; аналогичный","我们可能都有过类似的想法。","Wǒmen kěnéng dōu yǒu guo lèisì de xiǎngfǎ.","Возможно, у всех нас бывали похожие мысли.",1],
+["时机成熟","shíjī chéngshú","подходящий момент наступил; время созрело","等时机成熟了，我就去做。","Děng shíjī chéngshú le, wǒ jiù qù zuò.","Когда придёт подходящее время, я это сделаю.",1],
+["时机","shíjī","подходящий момент; благоприятная возможность","现在不是最好的时机。","Xiànzài bú shì zuì hǎo de shíjī.","Сейчас не самый подходящий момент.",1],
+["探讨","tàntǎo","обсуждать; исследовать; рассматривать вопрос","我们需要探讨这个问题。","Wǒmen xūyào tàntǎo zhège wèntí.","Нам нужно обсудить этот вопрос.",1],
+["如何才能勇敢地迈出第一步","rúhé cáinéng yǒnggǎn de mài chū dì yī bù","как набраться смелости и сделать первый шаг","我们要思考如何才能勇敢地迈出第一步。","Wǒmen yào sīkǎo rúhé cáinéng yǒnggǎn de mài chū dì yī bù.","Нам нужно подумать, как набраться смелости и сделать первый шаг.",1],
+["发布","fābù","публиковать; выпускать; объявлять","公司今天发布了新消息。","Gōngsī jīntiān fābù le xīn xiāoxi.","Компания сегодня опубликовала новую информацию.",1],
+["自助","zìzhù","самообслуживание; самостоятельный","这里是自助餐厅。","Zhèlǐ shì zìzhù cāntīng.","Здесь ресторан самообслуживания.",1],
+["性价比","xìngjiàbǐ","соотношение цены и качества","这家酒店的性价比很高。","Zhè jiā jiǔdiàn de xìngjiàbǐ hěn gāo.","У этого отеля хорошее соотношение цены и качества.",1],
+["20块起步","èrshí kuài qǐbù","от 20 юаней; стартовая цена — 20 юаней","这里的价格20块起步。","Zhèlǐ de jiàgé èrshí kuài qǐbù.","Цены здесь начинаются от 20 юаней.",1],
+["有氧","yǒuyǎng","аэробный; кардионагрузка","我每周做三次有氧运动。","Wǒ měi zhōu zuò sān cì yǒuyǎng yùndòng.","Я трижды в неделю занимаюсь аэробными упражнениями.",1],
+
+["友善","yǒushàn","дружелюбный; доброжелательный","这里的人都很友善。","Zhèlǐ de rén dōu hěn yǒushàn.","Люди здесь очень дружелюбные.",2],
+["床铺","chuángpù","кровать и постельные принадлежности; спальное место","请整理好床铺。","Qǐng zhěnglǐ hǎo chuángpù.","Пожалуйста, заправь кровать.",2],
+["矛盾","máodùn","противоречие; конфликт","他们之间有一些矛盾。","Tāmen zhījiān yǒu yìxiē máodùn.","Между ними есть некоторые разногласия.",2],
+["花销","huāxiāo","расходы; траты","这个月的花销比较大。","Zhège yuè de huāxiāo bǐjiào dà.","В этом месяце расходы довольно большие.",2],
+["悲观","bēiguān","пессимистичный; пессимистический","关于人工智能对未来的影响，他的看法有些悲观。","Guānyú réngōng zhìnéng duì wèilái de yǐngxiǎng, tā de kànfǎ yǒuxiē bēiguān.","Его взгляд на влияние искусственного интеллекта на будущее несколько пессимистичен.",2],
+["背景","bèijǐng","фон;背景; происхождение; предпосылки","我想了解这个故事的背景。","Wǒ xiǎng liǎojiě zhège gùshi de bèijǐng.","Я хочу узнать предысторию этой истории.",2],
+["碧蓝","bìlán","лазурный; насыщенно-синий","天空一片碧蓝。","Tiānkōng yí piàn bìlán.","Небо ярко-голубое.",2],
+["转凉","zhuǎn liáng","становиться прохладнее; холодать","天气开始转凉了。","Tiānqì kāishǐ zhuǎnliáng le.","Погода начала становиться прохладнее.",2],
+["本领","běnlǐng","умение; навык; способность; мастерство","演员们在舞台上各自展示了自己的本领。","Yǎnyuánmen zài wǔtái shàng gèzì zhǎnshì le zìjǐ de běnlǐng.","Актёры каждый продемонстрировали своё мастерство на сцене.",2],
+["舞台","wǔtái","сцена; подмостки","她第一次站上舞台。","Tā dì yī cì zhàn shàng wǔtái.","Она впервые вышла на сцену.",2],
+["展示","zhǎnshì","показывать; демонстрировать","他想展示自己的能力。","Tā xiǎng zhǎnshì zìjǐ de nénglì.","Он хочет продемонстрировать свои способности.",2],
+["展示会","zhǎnshìhuì","выставка; демонстрационное мероприятие","明天有一个艺术展示会。","Míngtiān yǒu yí ge yìshù zhǎnshìhuì.","Завтра будет художественная выставка.",2],
+["本质","běnzhì","сущность; природа; суть","我们需要了解问题的本质。","Wǒmen xūyào liǎojiě wèntí de běnzhì.","Нам нужно понять суть проблемы.",2],
+["虚伪","xūwěi","лицемерный; фальшивый","他是一个很虚伪的人。","Tā shì yí ge hěn xūwěi de rén.","Он очень лицемерный человек.",2],
+["暴露","bàolù","разоблачать; обнаруживать; выставлять напоказ","他的真实想法暴露出来了。","Tā de zhēnshí xiǎngfǎ bàolù chūlái le.","Его настоящие мысли раскрылись.",2],
+["比例","bǐlì","пропорция; соотношение; доля","这个部门中女性的比例远高于男性。","Zhège bùmén zhōng nǚxìng de bǐlì yuǎn gāo yú nánxìng.","Доля женщин в этом отделе намного выше доли мужчин.",2],
+["彼此","bǐcǐ","друг друга; взаимно","我们应该彼此尊重。","Wǒmen yīnggāi bǐcǐ zūnzhòng.","Мы должны уважать друг друга.",2],
+["情侣","qínglǚ","влюблённая пара; пара","他们是一对情侣。","Tāmen shì yí duì qínglǚ.","Они пара.",2],
+["彼此相爱","bǐcǐ xiāng'ài","любить друг друга","他们彼此相爱。","Tāmen bǐcǐ xiāng'ài.","Они любят друг друга.",2],
+["必然","bìrán","неизбежный; неизбежно; закономерно","这不是必然的结果。","Zhè bú shì bìrán de jiéguǒ.","Это не неизбежный результат.",2],
+["必然结果","bìrán jiéguǒ","неизбежный результат","这是长期努力的必然结果。","Zhè shì chángqī nǔlì de bìrán jiéguǒ.","Это неизбежный результат долгих усилий.",2],
+["必然趋势","bìrán qūshì","неизбежная тенденция","技术发展是时代的必然趋势。","Jìshù fāzhǎn shì shídài de bìrán qūshì.","Развитие технологий — неизбежная тенденция эпохи.",2],
+["趋势","qūshì","тенденция; тренд","这是一个新的趋势。","Zhè shì yí ge xīn de qūshì.","Это новая тенденция.",2],
+["油价","yóujià","цена на нефть; стоимость топлива","最近油价上涨了。","Zuìjìn yóujià shàngzhǎng le.","В последнее время цены на нефть выросли.",2],
+["上涨","shàngzhǎng","расти; повышаться (о ценах, показателях)","房价还在上涨。","Fángjià hái zài shàngzhǎng.","Цены на жильё продолжают расти.",2],
+["油价上涨","yóujià shàngzhǎng","рост цен на нефть","油价的上涨影响了交通成本。","Yóujià de shàngzhǎng yǐngxiǎng le jiāotōng chéngběn.","Рост цен на нефть повлиял на транспортные расходы.",2],
+["引起","yǐnqǐ","вызывать; приводить к","油价的上涨必然会引起其他商品价格的上涨。","Yóujià de shàngzhǎng bìrán huì yǐnqǐ qítā shāngpǐn jiàgé de shàngzhǎng.","Рост цен на нефть неизбежно приведёт к повышению цен на другие товары.",2],
+["责怪","zéguài","винить; упрекать","你没有必要为了一个小错误而责怪自己。","Nǐ méiyǒu bìyào wèile yí ge xiǎo cuòwù ér zéguài zìjǐ.","Тебе не нужно винить себя из-за маленькой ошибки.",2],
+["毕竟","bìjìng","в конце концов; всё-таки; ведь","他毕竟是新来的，偶尔犯错也很正常。","Tā bìjìng shì xīn lái de, ǒu'ěr fàncuò yě hěn zhèngcháng.","Он всё-таки новенький, и иногда ошибаться совершенно нормально.",2],
+["犯错","fàncuò","совершать ошибку; ошибаться","每个人都会犯错。","Měi ge rén dōu huì fàncuò.","Каждый человек совершает ошибки.",2],
+["不了了之","bù liǎo liǎo zhī","закончиться ничем; остаться нерешённым; сойти на нет","这个问题最后不了了之。","Zhège wèntí zuìhòu bù liǎo liǎo zhī.","В итоге этот вопрос так и остался нерешённым.",2],
+["反馈","fǎnkuì","обратная связь; отзыв; давать обратную связь","请给我一些反馈。","Qǐng gěi wǒ yìxiē fǎnkuì.","Пожалуйста, дайте мне обратную связь.",2],
+["服务器","fúwùqì","сервер","服务器今天出了问题。","Fúwùqì jīntiān chū le wèntí.","Сегодня с сервером возникла проблема.",2],
+["困住","kùnzhù","застрять; оказаться в ловушке; быть задержанным","我被大雨困住了。","Wǒ bèi dàyǔ kùnzhù le.","Я оказался(ась) задержан(а) из-за сильного дождя.",2],
+["地平线","dìpíngxiàn","горизонт","太阳升出地平线。","Tàiyáng shēng chū dìpíngxiàn.","Солнце поднимается над горизонтом.",2],
+["太阳升出地平线","tàiyáng shēng chū dìpíngxiàn","солнце поднимается над горизонтом","太阳升出地平线了。","Tàiyáng shēng chū dìpíngxiàn le.","Солнце поднялось над горизонтом.",2],
+["太阳落到地平线以下","tàiyáng luò dào dìpíngxiàn yǐxià","солнце опускается за горизонт","太阳慢慢落到地平线以下。","Tàiyáng mànmàn luò dào dìpíngxiàn yǐxià.","Солнце медленно опускается за горизонт.",2],
+["开阔","kāikuò","расширять; открывать; просторный","旅行开阔了他的眼界。","Lǚxíng kāikuò le tā de yǎnjiè.","Путешествия расширили его кругозор.",2],
+["开阔地平线","kāikuò dìpíngxiàn","расширять горизонты","学习新知识可以开阔视野。","Xuéxí xīn zhīshi kěyǐ kāikuò shìyě.","Изучение новых знаний помогает расширять кругозор.",2],
+["有价值","yǒu jiàzhí","ценный; иметь ценность","这是一个很有价值的建议。","Zhè shì yí ge hěn yǒu jiàzhí de jiànyì.","Это очень ценное предложение.",3],
+["崇拜","chóngbài","восхищаться; боготворить; быть поклонником","我很崇拜这位作家。","Wǒ hěn chóngbài zhè wèi zuòjiā.","Я очень восхищаюсь этим писателем.",3],
+["本能","běnnéng","инстинкт; инстинктивный","这是一种本能反应。","Zhè shì yì zhǒng běnnéng fǎnyìng.","Это инстинктивная реакция.",3],
+["退缩","tuìsuō","отступать; робеть; отпрянуть","遇到困难时，不要退缩。","Yùdào kùnnan shí, bú yào tuìsuō.","Не отступай, когда сталкиваешься с трудностями.",3],
+["天生","tiānshēng","врождённый; от природы","这种恐惧不是我们天生就有的。","Zhè zhǒng kǒngjù bú shì wǒmen tiānshēng jiù yǒu de.","Этот страх не является врождённым.",3],
+["逻辑","luójí","логика","你的逻辑很清楚。","Nǐ de luójí hěn qīngchu.","Твоя логика очень ясна.",3],
+["合乎逻辑","héhu luójí","логичный; соответствовать логике","这个结论合乎逻辑。","Zhège jiélùn héhu luójí.","Этот вывод логичен.",3],
+["不断地尝试","búduàn de chángshì","постоянно пробовать; непрерывно пытаться","只有不断地尝试，才能进步。","Zhǐyǒu búduàn de chángshì, cáinéng jìnbù.","Только постоянно пробуя, можно добиться прогресса.",3],
+["昂贵","ángguì","дорогой; дорогостоящий","这件衣服太昂贵了。","Zhè jiàn yīfu tài ángguì le.","Эта одежда слишком дорогая.",3],
+["私教","sījiào","персональный тренер; индивидуальный инструктор","我想找一个私教。","Wǒ xiǎng zhǎo yí ge sījiào.","Я хочу найти персонального тренера.",3],
+["宏大","hóngdà","грандиозный; масштабный","他有一个宏大的计划。","Tā yǒu yí ge hóngdà de jìhuà.","У него грандиозный план.",3],
+["一鸣惊人","yī míng jīng rén","сразу поразить всех; добиться ошеломительного первого успеха","他希望一鸣惊人。","Tā xīwàng yī míng jīng rén.","Он надеется сразу всех удивить.",3],
+["忽略","hūlüè","игнорировать; упускать из виду","不要忽略这些小问题。","Bú yào hūlüè zhèxiē xiǎo wèntí.","Не игнорируй эти небольшие проблемы.",3],
+["微不足道","wēibùzúdào","незначительный; ничтожный; не заслуживающий упоминания","这只是一个微不足道的小问题。","Zhè zhǐ shì yí ge wēibùzúdào de xiǎo wèntí.","Это всего лишь незначительная проблема.",3],
+["我非常同意","wǒ fēicháng tóngyì","я полностью согласен/согласна","我非常同意你的看法。","Wǒ fēicháng tóngyì nǐ de kànfǎ.","Я полностью согласен/согласна с твоей точкой зрения.",3],
+["本质上","běnzhì shàng","по сути; по своей природе","本质上，这是一个沟通问题。","Běnzhì shàng, zhè shì yí ge gōutōng wèntí.","По сути, это проблема коммуникации.",3],
+
+["拖延","tuōyán","откладывать; затягивать; прокрастинация","拖延会让事情变得更难。","Tuōyán huì ràng shìqing biàn de gèng nán.","Прокрастинация может сделать всё сложнее.",4],
+["作为借口","zuòwéi jièkǒu","использовать в качестве оправдания","不要把忙作为借口。","Bú yào bǎ máng zuòwéi jièkǒu.","Не используй занятость как оправдание.",4],
+["回避困难","huíbì kùnnan","избегать трудностей","回避困难不能解决问题。","Huíbì kùnnan bù néng jiějué wèntí.","Избегание трудностей не решает проблему.",4],
+["回避制度","huíbì zhìdù","система уклонения; механизм избегания","我们需要研究这种回避制度。","Wǒmen xūyào yánjiū zhè zhǒng huíbì zhìdù.","Нам нужно изучить эту систему уклонения.",4],
+["挫折","cuòzhé","неудача; препятствие; setback","每个人都会遇到挫折。","Měi ge rén dōu huì yùdào cuòzhé.","Каждый сталкивается с неудачами.",4],
+["在你的想象里","zài nǐ de xiǎngxiàng lǐ","в твоём воображении","在你的想象里，成功是什么样的？","Zài nǐ de xiǎngxiàng lǐ, chénggōng shì shénme yàng de?","Как выглядит успех в твоём воображении?",4],
+["精美","jīngměi","изысканный; утончённый; искусно выполненный","这是一本设计精美的书。","Zhè shì yì běn shèjì jīngměi de shū.","Это книга с изысканным дизайном.",4],
+["访客","fǎngkè","посетитель; гость","今天有很多访客。","Jīntiān yǒu hěn duō fǎngkè.","Сегодня много посетителей.",4],
+["络绎不绝","luòyì bùjué","непрерывным потоком; нескончаемой чередой","来这里参观的人络绎不绝。","Lái zhèlǐ cānguān de rén luòyì bùjué.","Люди непрерывным потоком приходят сюда на экскурсию.",4],
+["面对现实","miànduì xiànshí","смотреть правде в глаза; столкнуться с реальностью","我们必须面对现实。","Wǒmen bìxū miànduì xiànshí.","Мы должны смотреть правде в глаза.",4],
+["一旦","yīdàn","как только; если однажды; в случае если","一旦你开始做了，就不要轻易放弃。","Yídàn nǐ kāishǐ zuò le, jiù bú yào qīngyì fàngqì.","Как только начнёшь, не сдавайся так легко.",4],
+["宁愿","nìngyuàn","предпочитать; лучше уж","我宁愿自己做决定。","Wǒ nìngyuàn zìjǐ zuò juédìng.","Я предпочитаю принимать решения самостоятельно.",4],
+["透彻","tòuchè","глубокий; исчерпывающий; проникновенный","你分析得太透彻了。","Nǐ fēnxī de tài tòuchè le.","Ты провёл(а) очень глубокий анализ.",4],
+["防御机制","fángyù jīzhì","защитный механизм; психологическая защита","这确实是一种心理防御机制。","Zhè quèshí shì yì zhǒng xīnlǐ fángyù jīzhì.","Это действительно один из психологических защитных механизмов.",4],
+["永远停在原地，什么也得不到","yǒngyuǎn tíng zài yuándì, shénme yě dé bú dào","навсегда остаться на месте и ничего не получить","如果不行动，就可能永远停在原地，什么也得不到。","Rúguǒ bù xíngdòng, jiù kěnéng yǒngyuǎn tíng zài yuándì, shénme yě dé bú dào.","Если не действовать, можно навсегда остаться на месте и ничего не получить.",4],
+["瘫痪","tānhuàn","парализовать; быть парализованным","这个问题让整个系统瘫痪了。","Zhège wèntí ràng zhěnggè xìtǒng tānhuàn le.","Эта проблема парализовала всю систему.",4],
+["把自己搞得动弹不得","bǎ zìjǐ gǎo de dòngtan bùdé","довести себя до состояния полной неподвижности; ощущать себя в тупике","不要把自己搞得动弹不得。","Bú yào bǎ zìjǐ gǎo de dòngtan bùdé.","Не загоняй себя в состояние, когда не можешь сдвинуться с места.",4],
+["贴切","tiēqiè","точный; подходящий; уместный (о словах и формулировках)","这个词用得很贴切。","Zhège cí yòng de hěn tiēqiè.","Это слово использовано очень уместно.",4],
+["文档","wéndàng","документ; файл","请把文档发给我。","Qǐng bǎ wéndàng fā gěi wǒ.","Пожалуйста, отправь мне документ.",4],
+["菜谱","càipǔ","рецепт; книга рецептов","我在网上找菜谱。","Wǒ zài wǎngshàng zhǎo càipǔ.","Я ищу рецепты в интернете.",4],
+["无从下手","wúcóng xiàshǒu","не знать, с чего начать; не иметь точки отсчёта","这个任务太复杂了，让人无从下手。","Zhège rènwu tài fùzá le, ràng rén wúcóng xiàshǒu.","Это задание настолько сложное, что непонятно, с чего начать.",4],
+["无时无刻","wúshí wúkè","постоянно; всё время; ни на минуту не прекращаясь","他无时无刻不在思考这个问题。","Tā wúshí wúkè bù zài sīkǎo zhège wèntí.","Он постоянно думает об этом вопросе.",4],
+["引出","yǐnchū","вызывать; подводить к; приводить к появлению","这个问题引出了第二个观点。","Zhège wèntí yǐnchū le dì èr ge guāndiǎn.","Этот вопрос привёл ко второй точке зрения.",4],
+["遥遥无期","yáoyáo wúqī","неизвестно когда; в далёком неопределённом будущем","如果一直拖延，完成任务就会变得遥遥无期。","Rúguǒ yìzhí tuōyán, wánchéng rènwu jiù huì biàn de yáoyáo wúqī.","Если постоянно откладывать, завершение задачи отодвинется на неопределённый срок.",4],
+["行动本身，比行动的结果更重要","xíngdòng běnshēn, bǐ xíngdòng de jiéguǒ gèng zhòngyào","само действие важнее результата действия","记住：行动本身，比行动的结果更重要。","Jìzhù: xíngdòng běnshēn, bǐ xíngdòng de jiéguǒ gèng zhòngyào.","Помни: само действие важнее его результата.",4],
+["完成比完美更重要","wánchéng bǐ wánměi gèng zhòngyào","завершить важнее, чем сделать идеально","对初学者来说，完成比完美更重要。","Duì chūxuézhě lái shuō, wánchéng bǐ wánměi gèng zhòngyào.","Для начинающего завершить важнее, чем сделать идеально.",4],
+["翻译成中文","fānyì chéng Zhōngwén","перевести на китайский язык","请把这句话翻译成中文。","Qǐng bǎ zhè jù huà fānyì chéng Zhōngwén.","Пожалуйста, переведи это предложение на китайский.",4]
+];
+
+// Сохранение прогресса
+let known = new Set(JSON.parse(localStorage.getItem('vocabKnown')||'[]'));
+let mistakes = new Set(JSON.parse(localStorage.getItem('vocabMistakes')||'[]'));
+
+function save(){
+ localStorage.setItem('vocabKnown',JSON.stringify([...known]));
+ localStorage.setItem('vocabMistakes',JSON.stringify([...mistakes]));
+ updateStats();
+}
+function updateStats(){
+ document.getElementById('knownStat').textContent=known.size;
+ document.getElementById('mistakeStat').textContent=mistakes.size;
+ document.getElementById('totalStat').textContent=data.length;
+ document.getElementById('totalHeader').textContent=data.length+' слов и выражений для изучения';
+ document.getElementById('mainProgress').style.width=(known.size/data.length*100)+'%';
+}
+function show(id,btn){
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ btn.classList.add('active');
+ if(id==='list')renderList();
+ if(id==='mistakes')renderMistakes();
+ if(id==='meaning')startMeaning();
+ if(id==='writing')startWriting();
+ if(id==='quiz')startQuiz();
+ if(id==='context')startContext();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Карточки
+let cardSet=[...data.keys()],cardIndex=0,flipped=false;
+function resetCards(){
+ let c=document.getElementById('cardCategory').value;
+ cardSet=data.map((x,i)=>i).filter(i=>c==='all'||data[i][6]===Number(c));
+ cardIndex=0;flipped=false;renderCard();
+}
+function shuffleArray(a){return [...a].sort(()=>Math.random()-.5)}
+function shuffleCards(){cardSet=shuffleArray(cardSet);cardIndex=0;flipped=false;renderCard()}
+function renderCard(){
+ if(!cardSet.length)return;
+ let d=data[cardSet[cardIndex]];
+ document.getElementById('cardWord').textContent=d[0];
+ document.getElementById('cardPinyin').textContent=flipped?d[1]:'';
+ document.getElementById('cardMeaning').textContent=d[2];
+ document.getElementById('cardMeaning').style.display=flipped?'block':'none';
+ document.getElementById('cardExample').style.display=flipped?'block':'none';
+ document.getElementById('cardExample').innerHTML=flipped?
+ '<div class="zh">'+d[3]+'</div><div style="color:var(--purple)">'+d[4]+'</div><div>'+d[5]+'</div>':'';
+ document.getElementById('cardHint').textContent=flipped?'Нажми, чтобы скрыть ответ':'Нажми, чтобы открыть перевод';
+ document.getElementById('cardCounter').textContent=`Карточка ${cardIndex+1} из ${cardSet.length}`;
+}
+function flipCard(){flipped=!flipped;renderCard()}
+function nextCard(){cardIndex=(cardIndex+1)%cardSet.length;flipped=false;renderCard()}
+function prevCard(){cardIndex=(cardIndex-1+cardSet.length)%cardSet.length;flipped=false;renderCard()}
+function markCard(k){
+ let id=cardSet[cardIndex];
+ if(k){known.add(id);mistakes.delete(id)}else{mistakes.add(id);known.delete(id)}
+ save();nextCard();
+}
+
+// Полный список
+function renderList(){
+ let q=(document.getElementById('search').value||'').toLowerCase();
+ document.getElementById('wordList').innerHTML=data.map((d,i)=>{
+ if(!d.join(' ').toLowerCase().includes(q))return '';
+ return `<div class="worditem" onclick="this.classList.toggle('open')">
+ <div class="zh">${d[0]}</div><div class="small">${d[2]}</div>
+ <div class="hiddeninfo"><b>${d[1]}</b><br>${d[3]}<br><span style="color:var(--purple)">${d[4]}</span><br>${d[5]}
+ <br><button class="btn secondary" onclick="event.stopPropagation();known.add(${i});mistakes.delete(${i});save();this.textContent='Выучено ✓'">Знаю ✓</button></div>
+ </div>`;
+ }).join('');
+}
+
+// Общая логика вопросов
+function randomIndex(){return Math.floor(Math.random()*data.length)}
+function getOptions(correct){
+ let pool=shuffleArray(data.map((d,i)=>i).filter(i=>i!==correct)).slice(0,3);
+ return shuffleArray([correct,...pool]);
+}
+function optionButtons(indices,correct,container,callback,zhMode=false){
+ container.innerHTML='';
+ indices.forEach(i=>{
+ let b=document.createElement('button');
+ b.className='option';
+ b.textContent=zhMode?data[i][0]:data[i][2];
+ b.onclick=()=>callback(i,b,correct);
+ container.appendChild(b);
+ });
+}
+function feedback(id,msg,good){
+ document.getElementById(id).innerHTML=`<div class="feedback ${good?'good':'bad'}">${msg}</div>`;
+}
+
+// Перевод
+let mId=0,mCount=0;
+function startMeaning(){mCount=0;nextMeaning()}
+function nextMeaning(){
+ mId=randomIndex();mCount++;
+ document.getElementById('meaningCounter').textContent='Вопрос '+mCount;
+ document.getElementById('meaningQuestion').textContent=data[mId][0];
+ document.getElementById('meaningFeedback').innerHTML='';
+ optionButtons(getOptions(mId),mId,document.getElementById('meaningOptions'),(i,b,c)=>{
+ document.querySelectorAll('#meaningOptions button').forEach(x=>x.disabled=true);
+ if(i===c){b.classList.add('correct');known.add(c);mistakes.delete(c);feedback('meaningFeedback','Правильно! ✓',true)}
+ else{b.classList.add('wrong');mistakes.add(c);known.delete(c);feedback('meaningFeedback','Неверно. Правильный ответ: '+data[c][2],false)}
+ save();
+ });
+}
+
+// Написание
+let wId=0,wCount=0;
+function startWriting(){wCount=0;nextWriting()}
+function nextWriting(){
+ wId=randomIndex();wCount++;
+ document.getElementById('writingCounter').textContent='Задание '+wCount;
+ document.getElementById('writingQuestion').textContent=data[wId][2];
+ document.getElementById('writingInput').value='';
+ document.getElementById('writingFeedback').innerHTML='';
+}
+function normalize(s){return s.replace(/\s+/g,'').replace(/[，。！？、,.!?]/g,'').trim()}
+function checkWriting(){
+ let val=normalize(document.getElementById('writingInput').value);
+ let ans=normalize(data[wId][0]);
+ if(val===ans){
+ known.add(wId);mistakes.delete(wId);feedback('writingFeedback','Отлично! Абсолютно верно ✓',true);
+ }else{
+ mistakes.add(wId);known.delete(wId);
+ feedback('writingFeedback','Пока не получилось. Правильный ответ: '+data[wId][0]+' ('+data[wId][1]+')',false);
+ }
+ save();
+}
+function showWritingAnswer(){
+ document.getElementById('writingFeedback').innerHTML=`<div class="feedback neutral zh">${data[wId][0]}<br><small>${data[wId][1]}</small></div>`;
+}
+
+// Тест
+let qId=0,qCount=0;
+function startQuiz(){qCount=0;nextQuiz()}
+function nextQuiz(){
+ qId=randomIndex();qCount++;
+ document.getElementById('quizCounter').textContent='Вопрос '+qCount;
+ document.getElementById('quizQuestion').textContent=data[qId][0];
+ document.getElementById('quizFeedback').innerHTML='';
+ optionButtons(getOptions(qId),qId,document.getElementById('quizOptions'),(i,b,c)=>{
+ document.querySelectorAll('#quizOptions button').forEach(x=>x.disabled=true);
+ if(i===c){b.classList.add('correct');known.add(c);mistakes.delete(c);feedback('quizFeedback','Верно! ✓',true)}
+ else{b.classList.add('wrong');mistakes.add(c);known.delete(c);feedback('quizFeedback','Правильный ответ: '+data[c][2],false)}
+ save();
+ });
+}
+
+// Контекст
+let contextSet=[],contextIndex=0;
+function startContext(){
+ contextSet=shuffleArray(data.map((d,i)=>i).filter(i=>dHasExample(data[i])));
+ contextIndex=0;nextContext();
+}
+function dHasExample(d){return d[3]&&d[3].includes(d[0])}
+function nextContext(){
+ if(!contextSet.length){document.getElementById('contextSentence').textContent='Нет доступных примеров';return}
+ let id=contextSet[contextIndex%contextSet.length];contextIndex++;
+ let d=data[id];
+ let sentence=d[3].replace(d[0],'______');
+ document.getElementById('contextCounter').textContent='Задание '+contextIndex+' из '+contextSet.length;
+ document.getElementById('contextSentence').innerHTML='<div class="zh">'+sentence+'</div><div style="color:var(--muted);font-size:13px;margin-top:8px">'+d[5]+'</div>';
+ document.getElementById('contextFeedback').innerHTML='';
+ let opts=getOptions(id);
+ optionButtons(opts,id,document.getElementById('contextOptions'),(i,b,c)=>{
+ document.querySelectorAll('#contextOptions button').forEach(x=>x.disabled=true);
+ if(i===c){b.classList.add('correct');known.add(c);mistakes.delete(c);feedback('contextFeedback','Отлично! ✓',true)}
+ else{b.classList.add('wrong');mistakes.add(c);known.delete(c);feedback('contextFeedback','Ответ: '+data[c][0]+' — '+data[c][2],false)}
+ save();
+ });
+}
+
+// Повторение ошибок
+function renderMistakes(){
+ let ids=[...mistakes];
+ document.getElementById('mistakeList').innerHTML=ids.length?ids.map(i=>`<div class="worditem"><div class="zh">${data[i][0]}</div><div class="small">${data[i][2]}</div><div class="small">${data[i][1]}</div></div>`).join(''):'<div class="box">Пока ошибок нет. Отличная работа! 🎉</div>';
+}
+let mistakeQueue=[],mistakePos=0;
+function startMistakes(){
+ mistakeQueue=shuffleArray([...mistakes]);mistakePos=0;
+ document.getElementById('mistakePractice').style.display='block';
+ renderMistakePractice();
+}
+function renderMistakePractice(){
+ if(!mistakeQueue.length){document.getElementById('mistakeQuestion').textContent='Нет слов для повторения 🎉';return}
+ let id=mistakeQueue[mistakePos%mistakeQueue.length];
+ document.getElementById('mistakeCounter').textContent=`${mistakePos+1} из ${mistakeQueue.length}`;
+ document.getElementById('mistakeQuestion').textContent=data[id][0];
+ document.getElementById('mistakeAnswer').innerHTML='';
+}
+function revealMistake(){
+ let id=mistakeQueue[mistakePos%mistakeQueue.length];
+ document.getElementById('mistakeAnswer').innerHTML=`<div class="feedback neutral">${data[id][1]}<br>${data[id][2]}<br><br><span class="zh">${data[id][3]}</span><br>${data[id][4]}<br>${data[id][5]}</div>`;
+}
+function mistakeKnown(){
+ let id=mistakeQueue[mistakePos%mistakeQueue.length];
+ mistakes.delete(id);known.add(id);save();
+ mistakeQueue=mistakeQueue.filter(x=>x!==id);
+ if(mistakePos>=mistakeQueue.length)mistakePos=0;
+ renderMistakePractice();renderMistakes();
+}
+function nextMistake(){mistakePos++;renderMistakePractice()}
+function clearMistakes(){
+ if(confirm('Очистить весь список повторения?')){
+ mistakes.clear();save();renderMistakes();
+ }
+}
+
+updateStats();
+renderCard();
+</script>
+</body>
+</html>
